@@ -9,6 +9,7 @@ public class InputModule : MonoBehaviour
     public bool attack = false;
     public bool guard = false;
     public bool skill = false;
+    public bool swap = false;
     public float bufferTime = 0.5f;
 
     [Serializable]
@@ -28,6 +29,7 @@ public class InputModule : MonoBehaviour
         attack = input.Player.Attack.WasPressedThisFrame();
         guard = input.Player.Guard.IsPressed();
         skill = input.Player.Skill.WasPressedThisFrame();
+        swap = input.Player.Swap.WasPressedThisFrame();
 
         CommandType command = CommandType.None;
         if (moveDirection.x < 0f)

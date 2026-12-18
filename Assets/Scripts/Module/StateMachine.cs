@@ -22,6 +22,17 @@ public class StateMachine : MonoBehaviour
         curState.OnEnter(entity);
     }
 
+    public void SetStates(List<StateData> weaponStateDatas)
+    {
+        states.Clear();
+        foreach (var stateData in stateDatas)
+            states[stateData.stateType] = stateData.CreateState();
+        foreach (var stateData in weaponStateDatas)
+            states[stateData.stateType] = stateData.CreateState();
+        if (curState != null)
+            ChangeState(StateType.Idle);
+    }
+
     public void OnUpdate()
     {
         stateTime += Time.deltaTime;
@@ -30,8 +41,7 @@ public class StateMachine : MonoBehaviour
 
     private void Awake()
     {
-        foreach (var stateData in stateDatas)
-            states.Add(stateData.stateType, stateData.CreateState());
+        SetStates(new List<StateData>());
     }
 
     private void Start()

@@ -10,5 +10,6 @@ public enum StateType
     Command2,
     Pattern1,
     Pattern2,
-    Die
+    Die,
+    Pattern3
 }

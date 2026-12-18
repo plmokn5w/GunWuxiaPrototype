@@ -8,6 +8,7 @@ public class SensorModule : MonoBehaviour
     public Vector3 toTarget;
     public float targetDistance;
     public StateType targetStateType;
+    public WeaponType targetWeaponType;
 
     public void OnUpdate()
     {
@@ -15,5 +16,6 @@ public class SensorModule : MonoBehaviour
         toTarget = targetPosition - transform.position;
         targetDistance = toTarget.magnitude;
         targetStateType = target.stateMachine.curStateType;
+        targetWeaponType = target.weaponModule.weapon.weaponType;
     }
 }

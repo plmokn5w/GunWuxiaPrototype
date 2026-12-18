@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1918559249492442343, guid: cc88fde1d359c614b93dfffb3b83edba, type: 3}
       propertyPath: stateDatas.Array.size
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1918559249492442343, guid: cc88fde1d359c614b93dfffb3b83edba, type: 3}
       propertyPath: 'stateDatas.Array.data[3]'
@@ -36,6 +36,10 @@ PrefabInstance:
       propertyPath: 'stateDatas.Array.data[5]'
       value: 
       objectReference: {fileID: 11400000, guid: 663fe2d096a7e5c4bbf051c41edae310, type: 2}
+    - target: {fileID: 1918559249492442343, guid: cc88fde1d359c614b93dfffb3b83edba, type: 3}
+      propertyPath: 'stateDatas.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 06bd9c59459ce784eb613c5d83474876, type: 2}
     - target: {fileID: 2632911684394884458, guid: cc88fde1d359c614b93dfffb3b83edba, type: 3}
       propertyPath: m_Color.a
       value: 0.5019608
@@ -156,6 +160,7 @@ MonoBehaviour:
   toTarget: {x: 0, y: 0, z: 0}
   targetDistance: 0
   targetStateType: 0
+  targetWeaponType: 0
 --- !u!114 &6119048406186194475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,7 +177,4 @@ MonoBehaviour:
   controlType: 0
   sensorModule: {fileID: 1191058985417014455}
   stateMachine: {fileID: 1846820121494223990}
-  attackCooldown: 2
-  closeRange: 1.8
-  farRange: 4
-  stopRange: 1.2
+  personality: {fileID: 11400000, guid: 53683678ce543884d8ed9bd272305431, type: 2}

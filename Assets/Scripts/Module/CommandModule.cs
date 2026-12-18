@@ -1,11 +1,10 @@
 
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CommandModule : ControlModule
 {
     public InputModule inputModule;
-    public List<CommandData> commandDatas;
+    public WeaponModule weaponModule;
     private float consumedTime = 0f;
 
     public override void OnUpdate()
@@ -14,11 +13,10 @@ public class CommandModule : ControlModule
         controlType = ControlType.None;
 
         bool commandSatisfied = false;
-        foreach (var commandData in commandDatas)
+        foreach (var stateData in weaponModule.weapon.stateDatas)
         {
-            if (commandData.IsPerformed(inputModule.inputBuffer, consumedTime))
+            if (stateData is CommandData commandData && commandData.IsPerformed(inputModule.inputBuffer, consumedTime))
             {
-                // 인덱스리스트로 하면 지우는게 애매해서 매칭된 입력 지우는건 일단 미구현
                 controlType = commandData.controlType;
                 consumedTime = Time.time;
                 commandSatisfied = true;
@@ -41,5 +39,8 @@ public class CommandModule : ControlModule
             controlType = ControlType.Guard;
             return;
         }
+
+        if (inputModule.swap)
+            controlType = ControlType.Swap;
     }
 }

@@ -7,5 +7,7 @@ public enum ControlType
     Command1,
     Command2,
     Pattern1,
-    Pattern2
+    Pattern2,
+    Swap,
+    Pattern3
 }

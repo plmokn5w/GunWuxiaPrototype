@@ -43,6 +43,12 @@ public class WalkState : State
             case ControlType.Pattern2:
                 stateMachine.ChangeState(StateType.Pattern2);
                 return;
+            case ControlType.Pattern3:
+                stateMachine.ChangeState(StateType.Pattern3);
+                return;
+            case ControlType.Swap:
+                entity.weaponModule.Swap();
+                return;
         }
         if (controlModule.moveDirection.sqrMagnitude <= 0.01f)
             stateMachine.ChangeState(StateType.Idle);
