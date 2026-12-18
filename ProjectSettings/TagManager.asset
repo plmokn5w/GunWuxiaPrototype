@@ -50,6 +50,9 @@ TagManager:
   - name: Shadow
     uniqueID: 2709320585
     locked: 0
+  - name: Effect
+    uniqueID: 1464056465
+    locked: 0
   - name: Entity
     uniqueID: 2173581143
     locked: 0

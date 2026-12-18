@@ -21,6 +21,14 @@ public class Entity : MonoBehaviour
             lookDirection = 1f;
     }
 
+    public void Revive()
+    {
+        combatModule.Heal(combatModule.maxHP);
+        // 죽인 공격의 경직이 남아 있으면 부활하자마자 Hit로 감
+        combatModule.EndHitstun();
+        stateMachine.ChangeState(StateType.Idle);
+    }
+
     private void Update()
     {
         controlModule.OnUpdate();

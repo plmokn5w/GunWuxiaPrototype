@@ -9,6 +9,11 @@ public class HitState : State
     {
         CombatModule combatModule = entity.combatModule;
         StateMachine stateMachine = entity.stateMachine;
+        if (combatModule.curHP <= 0f)
+        {
+            stateMachine.ChangeState(StateType.Die);
+            return;
+        }
         if (stateMachine.stateTime >= combatModule.hitstunDuration)
             stateMachine.ChangeState(StateType.Idle);
     }

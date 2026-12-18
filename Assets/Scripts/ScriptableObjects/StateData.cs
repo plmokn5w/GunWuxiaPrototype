@@ -18,6 +18,8 @@ public class StateData : ScriptableObject
                 return new HitState();
             case StateType.Guard:
                 return new GuardState();
+            case StateType.Die:
+                return new DieState();
             default:
                 return null;
         }

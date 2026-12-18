@@ -10,6 +10,11 @@ public class IdleState : State
         CombatModule combatModule = entity.combatModule;
         ControlModule controlModule = entity.controlModule;
         StateMachine stateMachine = entity.stateMachine;
+        if (combatModule.curHP <= 0f)
+        {
+            stateMachine.ChangeState(StateType.Die);
+            return;
+        }
         if (combatModule.hitstunDuration > 0f)
         {
             stateMachine.ChangeState(StateType.Hit);

@@ -16,3 +16,13 @@ MonoBehaviour:
   controlType: 4
   commands: 040000000800000010000000i
   time: 0.3
+  duration: 0.3
+  actions:
+  - type: 1
+    startTime: 0.1
+    endTime: 0.2
+    moveSpeed: 0
+    offset: {x: 1.5, y: 1, z: 0}
+    boxSize: {x: 1, y: 2, z: 1}
+    damage: 15
+    hitstun: 0.2

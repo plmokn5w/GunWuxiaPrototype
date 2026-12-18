@@ -8,6 +8,8 @@ public class CommandData : StateData
     public ControlType controlType;
     public List<CommandType> commands = new List<CommandType>();
     public float time;
+    public float duration;
+    public List<ActionEvent> actions = new List<ActionEvent>();
 
     public bool IsPerformed(List<InputModule.InputFrame> inputBuffer, float consumedTime)
     {

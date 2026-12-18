@@ -12,6 +12,11 @@ public class GuardState : State
         CombatModule combatModule = entity.combatModule;
         ControlModule controlModule = entity.controlModule;
         StateMachine stateMachine = entity.stateMachine;
+        if (combatModule.curHP <= 0f)
+        {
+            stateMachine.ChangeState(StateType.Die);
+            return;
+        }
         switch (controlModule.controlType)
         {
             case ControlType.Attack:

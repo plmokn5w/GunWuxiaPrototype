@@ -13,6 +13,11 @@ public class WalkState : State
         ControlModule controlModule = entity.controlModule;
         StateMachine stateMachine = entity.stateMachine;
         PhysicsModule physicsModule = entity.physicsModule;
+        if (combatModule.curHP <= 0f)
+        {
+            stateMachine.ChangeState(StateType.Die);
+            return;
+        }
         if (combatModule.hitstunDuration > 0f)
         {
             stateMachine.ChangeState(StateType.Hit);

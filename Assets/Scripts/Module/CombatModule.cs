@@ -38,5 +38,13 @@ public class CombatModule : MonoBehaviour
 
     public void BoxAttack(float dir, Vector3 offset, Vector3 boxSize, float damage, float hitstun)
     {
+        Vector3 center = transform.position + new Vector3(offset.x * dir, offset.y, offset.z);
+
+        Collider[] colliders = Physics.OverlapBox(center, boxSize * 0.5f, Quaternion.identity, WorldConfig.Instance.entityLayer);
+        foreach (Collider collider in colliders)
+        {
+            if (collider.TryGetComponent(out CombatModule target) && target != this)
+                target.Hit(damage, hitstun);
+        }
     }
 }

@@ -2,5 +2,6 @@
 public enum ActionType
 {
     Move,
-    Attack
+    Attack,
+    Telegraph
 }

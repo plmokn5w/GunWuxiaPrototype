@@ -2,19 +2,43 @@
 public class PatternState : State
 {
     public PatternData patternData;
+    private float prevTime;
 
     public override void OnEnter(Entity entity)
     {
-        throw new System.NotImplementedException();
+        prevTime = -1f;
     }
 
     public override void OnUpdate(Entity entity)
     {
-        throw new System.NotImplementedException();
+        CombatModule combatModule = entity.combatModule;
+        PhysicsModule physicsModule = entity.physicsModule;
+        StateMachine stateMachine = entity.stateMachine;
+
+        if (combatModule.curHP <= 0f)
+        {
+            stateMachine.ChangeState(StateType.Die);
+            return;
+        }
+        if (combatModule.hitstunDuration > 0f)
+        {
+            stateMachine.ChangeState(StateType.Hit);
+            return;
+        }
+
+        float time = stateMachine.stateTime;
+        physicsModule.Stop();
+        foreach (ActionEvent action in patternData.actions)
+            action.Execute(entity, prevTime, time);
+        prevTime = time;
+
+        if (time >= patternData.duration)
+            stateMachine.ChangeState(StateType.Idle);
     }
 
     public override void OnExit(Entity entity)
     {
-        throw new System.NotImplementedException();
+        PhysicsModule physicsModule = entity.physicsModule;
+        physicsModule.Stop();
     }
 }
